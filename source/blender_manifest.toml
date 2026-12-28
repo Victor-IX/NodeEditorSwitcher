@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "node_editor_switcher"
-version = "1.0.3"
+version = "1.1.1"
 name = "Node Editor Switcher"
 tagline = "Pie menu, shortcuts and buttons to switch between node editors"
 maintainer = "Victor Chedeville <victor.ched@gmail.com>"
