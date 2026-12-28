@@ -61,18 +61,20 @@ class NODE_MT_NODE_PIE_Menu(bpy.types.Menu):
 
     def draw(self, context):
         pref = context.preferences.addons[__package__].preferences
-        if pref.pie_menu != "OFF":
-            layout = self.layout.menu_pie()
-            if pref.show_pie_material:
-                layout.operator("node.switch_to_shader_editor", text="Shader", icon="NODE_MATERIAL")
-            if pref.show_pie_world:
-                layout.operator("node.switch_to_world_editor", text="World", icon="WORLD_DATA")
-            if pref.show_pie_geometry_nodes:
-                layout.operator("node.switch_to_geometry_editor", text="Geometry", icon="GEOMETRY_NODES")
-            if pref.show_pie_compositor:
-                layout.operator("node.switch_to_compositor_editor", text="Compositor", icon="NODE_COMPOSITING")
-            if pref.show_pie_line_style:
-                layout.operator("node.switch_to_linestyle_editor", text="Line Style", icon="LINE_DATA")
+        pie = self.layout.menu_pie()
+
+        for show, operator, text, icon in [
+            (pref.show_pie_material, "node.switch_to_shader_editor", "Shader", "NODE_MATERIAL"),
+            (pref.show_pie_world, "node.switch_to_world_editor", "World", "WORLD_DATA"),
+            (pref.show_pie_geometry_nodes, "node.switch_to_geometry_editor", "Geometry", "GEOMETRY_NODES"),
+            (pref.show_pie_compositor, "node.switch_to_compositor_editor", "Compositor", "NODE_COMPOSITING"),
+            (pref.show_pie_line_style, "node.switch_to_linestyle_editor", "Line Style", "LINE_DATA"),
+        ]:
+            if show:
+                pie.operator(operator, text=text, icon=icon)
+            else:
+                # Empty slot, keeps the other editors in the same direction
+                pie.separator()
 
 
 def switch_button(row, operator, icon, active=False):
