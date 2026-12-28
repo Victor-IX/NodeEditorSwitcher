@@ -1,6 +1,6 @@
 # Node Editor Switcher Blender Addon
 [Node Editor Switcher Blender Extension Platform](https://extensions.blender.org/add-ons/node-editor-switcher/)
-![alt text](Image/AddonDemo.gif)
+![alt text](Image/AddonDemo.webp)
 ## Overview
 Add a pie menu, quick buttons, and shortcuts for switching between the different node editors.
 
@@ -10,12 +10,12 @@ Accessible in the Node Editor, the pie menu is an easy way to switch between dif
 
 ![alt text](Image/PieMenu.png)
 
-- Default keyboard shortcuts: `E`
-- You can customize these shortcuts in Blender's keymap settings.
+- Default keyboard shortcut: `E`
+- You can customize this shortcut, choose which editors are shown, or turn the pie menu off in the addon preferences.
 
 ### Quick Buttons: 
 
-The Node Editor buttons are available at the top right of the node editor header and can be disabled in the addon preferences.
+The quick buttons are displayed in the node editor header. They are off by default: set `Quick Access Button` to `Left` or `Right` in the addon preferences to show them, and choose which editors to include.
 
 ![alt text](Image/QuickButtons.png)
 
@@ -42,7 +42,7 @@ To install the Node Editor Pie addon, follow these steps:
 Version 1.0.2 and newer are only available on Blender 4.2+ with the [Extension package](https://extensions.blender.org) enabled, and the addon can be installed directly from Blender!
 
 ## Compatibility
-- Blender version: 4.0 and above
+- Blender version: 4.2 and above (4.0 and above for version 1.0.1 and older)
 
 ## License
 This addon is licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html). See the `LICENSE` file for more details.
