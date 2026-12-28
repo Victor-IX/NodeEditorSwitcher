@@ -21,12 +21,15 @@ The Node Editor buttons are available at the top right of the node editor header
 
 ### Keyboard Shortcuts: 
 
-- Default keyboard shortcuts:
-  - `1`: Geometry Node Editor
-  - `2`: Shader Node Editor
-  - `3`: World Node Editor
-  - `4`: Compositor Node Editor
-- You can customize these shortcuts in Blender's keymap settings.
+The number key shortcuts are off by default, because Blender uses the same keys for its viewer node shortcuts (`Ctrl` + number to assign, number to view). To use them, tick the checkbox next to each shortcut in the `Hotkey` section of the addon preferences.
+
+- `1`: Geometry Node Editor
+- `2`: Shader Node Editor
+- `3`: World Node Editor
+- `4`: Compositor Node Editor
+- `5`: Line Style Node Editor
+
+You can also customize these shortcuts in the addon preferences or in Blender's keymap settings.
 
 ## Installation version <=1.0.1
 To install the Node Editor Pie addon, follow these steps:

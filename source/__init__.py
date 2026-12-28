@@ -284,7 +284,10 @@ def registerKeymaps():
         ]:
             kmi = km.keymap_items.new(operator, key, "PRESS")
             if operator == "wm.call_menu_pie":
-                kmi.properties.name = "NODE_MT_NODE_PIE_Menu"
+                kmi.properties.name = NODE_MT_NODE_PIE_Menu.bl_idname
+            else:
+                # Blender uses the number keys for viewer node shortcuts
+                kmi.active = False
             addon_keymaps.append((km, kmi))
 
 
