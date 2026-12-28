@@ -93,7 +93,7 @@ def draw_switch_buttons(self, context):
         if pref.show_compositor:
             buttons.append(("CompositorNodeTree", "", "node.switch_to_compositor_editor", "NODE_COMPOSITING"))
         if pref.show_line_style:
-            buttons.append(("ShaderNodeTree", "LINE_DATA", "node.switch_to_linestyle_editor", "LINE_DATA"))
+            buttons.append(("ShaderNodeTree", "LINESTYLE", "node.switch_to_linestyle_editor", "LINE_DATA"))
 
         for ui_type, shader_type, operator, icon in buttons:
             active = area.ui_type == ui_type and (shader_type == "" or space_data.shader_type == shader_type)
