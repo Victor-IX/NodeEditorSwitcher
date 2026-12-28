@@ -58,15 +58,15 @@ class NODE_MT_NODE_PIE_Menu(bpy.types.Menu):
         pref = context.preferences.addons[__package__].preferences
         if pref.pie_menu != "OFF":
             layout = self.layout.menu_pie()
-            if pref.show_material:
+            if pref.show_pie_material:
                 layout.operator("node.switch_to_shader_editor", text="Shader", icon="NODE_MATERIAL")
-            if pref.show_world:
+            if pref.show_pie_world:
                 layout.operator("node.switch_to_world_editor", text="World", icon="WORLD_DATA")
-            if pref.show_geometry_nodes:
+            if pref.show_pie_geometry_nodes:
                 layout.operator("node.switch_to_geometry_editor", text="Geometry", icon="GEOMETRY_NODES")
-            if pref.show_compositor:
+            if pref.show_pie_compositor:
                 layout.operator("node.switch_to_compositor_editor", text="Compositor", icon="NODE_COMPOSITING")
-            if pref.show_line_style:
+            if pref.show_pie_line_style:
                 layout.operator("node.switch_to_linestyle_editor", text="Line Style", icon="LINE_DATA")
 
 
@@ -144,6 +144,36 @@ class Preferences(bpy.types.AddonPreferences):
         description="Show the compositor nodes in the node editor",
         default=True,
     )  # type: ignore
+    
+    show_pie_material: BoolProperty(
+        name="Material",
+        description="Show the material nodes in the node editor",
+        default=True,
+    )  # type: ignore
+
+    show_pie_world: BoolProperty(
+        name="World",
+        description="Show the world nodes in the node editor",
+        default=True,
+    )  # type: ignore
+
+    show_pie_line_style: BoolProperty(
+        name="Line Style",
+        description="Show the line style nodes in the node editor",
+        default=False,
+    )  # type: ignore
+
+    show_pie_geometry_nodes: BoolProperty(
+        name="Geometry Nodes",
+        description="Show the geometry nodes in the node editor",
+        default=True,
+    )  # type: ignore
+
+    show_pie_compositor: BoolProperty(
+        name="Compositor",
+        description="Show the compositor nodes in the node editor",
+        default=True,
+    )  # type: ignore
 
     pie_menu: EnumProperty(
         name="Pie Menu",
@@ -163,7 +193,7 @@ class Preferences(bpy.types.AddonPreferences):
 
         if pref.button_location != "OFF":
             box = layout.box()
-            box.label(text="Show Editor")
+            box.label(text="Show Editor Button:")
             box.row(align=True).prop(self, "show_material")
             box.row(align=True).prop(self, "show_world")
             box.row(align=True).prop(self, "show_geometry_nodes")
@@ -174,12 +204,12 @@ class Preferences(bpy.types.AddonPreferences):
 
         if pref.pie_menu != "OFF":
             box = layout.box()
-            box.label(text="Show Editor")
-            box.row(align=True).prop(self, "show_material")
-            box.row(align=True).prop(self, "show_world")
-            box.row(align=True).prop(self, "show_geometry_nodes")
-            box.row(align=True).prop(self, "show_compositor")
-            box.row(align=True).prop(self, "show_line_style")
+            box.label(text="Show Editor Pie Menu:")
+            box.row(align=True).prop(self, "show_pie_material")
+            box.row(align=True).prop(self, "show_pie_world")
+            box.row(align=True).prop(self, "show_pie_geometry_nodes")
+            box.row(align=True).prop(self, "show_pie_compositor")
+            box.row(align=True).prop(self, "show_pie_line_style")
 
         box = layout.box()
         box.label(text="Hotkey")
