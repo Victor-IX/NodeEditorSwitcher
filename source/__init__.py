@@ -10,8 +10,13 @@ class SwitchNodeEditorBase(bpy.types.Operator):
     ui_type: str
     shader_type: str = ""
 
+    @classmethod
+    def poll(cls, context: bpy.types.Context) -> bool:
+        """Check that the active area is a node editor."""
+        return context.area is not None and context.area.type == "NODE_EDITOR"
+
     def execute(self, context):
-        bpy.context.area.ui_type = self.ui_type
+        context.area.ui_type = self.ui_type
         if self.shader_type:
             context.space_data.shader_type = self.shader_type
         return {"FINISHED"}
