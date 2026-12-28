@@ -217,7 +217,7 @@ class Preferences(bpy.types.AddonPreferences):
         kc = wm.keyconfigs.user
         km = kc.keymaps["Node Editor"]
 
-        for keymap in [
+        for operator in [
             "wm.call_menu_pie",
             "node.switch_to_geometry_editor",
             "node.switch_to_shader_editor",
@@ -225,12 +225,34 @@ class Preferences(bpy.types.AddonPreferences):
             "node.switch_to_compositor_editor",
             "node.switch_to_linestyle_editor",
         ]:
-            kmi = km.keymap_items.get(keymap)
+            kmi = find_keymap_item(km, operator)
+            if kmi is None:
+                continue
             box.context_pointer_set("keymap", km)
             rna_keymap_ui.draw_kmi([], kc, km, kmi, box, 0)
 
 
 addon_keymaps = []
+
+
+def find_keymap_item(km: bpy.types.KeyMap, operator: str) -> bpy.types.KeyMapItem | None:
+    """Find the add-on shortcut of an operator.
+
+    Args:
+        km: Keymap to search.
+        operator: Operator identifier.
+
+    Returns:
+        The shortcut, or None if the user removed it.
+    """
+    for kmi in km.keymap_items:
+        if kmi.idname != operator:
+            continue
+        # Blender has its own pie menus in the Node Editor keymap
+        if operator == "wm.call_menu_pie" and kmi.properties.name != NODE_MT_NODE_PIE_Menu.bl_idname:
+            continue
+        return kmi
+    return None
 
 
 def registerKeymaps():
