@@ -31,15 +31,17 @@ The number key shortcuts are off by default, because Blender uses the same keys 
 
 You can also customize these shortcuts in the addon preferences or in Blender's keymap settings.
 
-## Installation version <=1.0.1
-To install the Node Editor Pie addon, follow these steps:
-1. Download the `node_editor_pie.zip` file available [here](https://github.com/Victor-IX/NodeEditorSwitcher/releases/latest).
-2. In Blender, go to `Edit > Preferences > Add-ons`.
-3. Click on `Install...` and select the downloaded `node_editor_pie.zip` file.
-4. Enable the addon by ticking the checkbox next to "Node Editor Pie" in the add-ons list.
+## Installation
+### From the Blender Extensions platform
+1. In Blender, go to `Edit > Preferences > Get Extensions`.
+2. Search for `Node Editor Switcher`, and then click `Install`.
 
-## Installation version >1.0.1
-Version 1.0.2 and newer are only available on Blender 4.2+ with the [Extension package](https://extensions.blender.org) enabled, and the addon can be installed directly from Blender!
+You can also install it from the [extension page](https://extensions.blender.org/add-ons/node-editor-switcher/).
+
+### From GitHub
+1. Download the `.zip` file from the [latest release](https://github.com/Victor-IX/NodeEditorSwitcher/releases/latest). Do not extract it.
+2. In Blender, go to `Edit > Preferences > Get Extensions`.
+3. Open the drop-down menu in the top-right corner, click `Install from Disk...`, and then select the `.zip` file.
 
 ## Compatibility
 - Blender version: 4.2 and above (4.0 and above for version 1.0.1 and older)
