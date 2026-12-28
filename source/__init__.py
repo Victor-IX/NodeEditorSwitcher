@@ -54,6 +54,11 @@ class NODE_MT_NODE_PIE_Menu(bpy.types.Menu):
     bl_idname = "NODE_MT_NODE_PIE_Menu"
     bl_label = "Node Editor Pie Menu"
 
+    @classmethod
+    def poll(cls, context: bpy.types.Context) -> bool:
+        """Check that the pie menu is enabled in the preferences."""
+        return context.preferences.addons[__package__].preferences.pie_menu != "OFF"
+
     def draw(self, context):
         pref = context.preferences.addons[__package__].preferences
         if pref.pie_menu != "OFF":
